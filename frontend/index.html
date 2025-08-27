@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image Compression Tool</h1>
+            <p class="subtitle">Upload an image to compress and reduce file size</p>
+        </header>
+        
+        <div class="upload-section">
+            <label for="imageInput" class="upload-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Choose Image
+            </label>
+            <input type="file" id="imageInput" class="file-input" accept="image/*">
+        </div>
+        
+        <div class="comparison-section">
+            <div class="image-card">
+                <h2 class="card-title">Original Image</h2>
+                <div class="image-container">
+                    <img id="imagePreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f0f0f0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='%23999'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Original image preview">
+                </div>
+                <div class="size-info">
+                    <div class="size-label">File Size</div>
+                    <div id="originalSize" class="size-value">-- KB</div>
+                </div>
+            </div>
+            
+            <div class="divider">
+                <div class="vs-circle">VS</div>
+            </div>
+            
+            <div class="image-card">
+                <h2 class="card-title">Compressed Image</h2>
+                <div class="image-container">
+                    <img id="compressedPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f0f0f0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='%23999'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Compressed image preview">
+                </div>
+                <div class="size-info">
+                    <div class="size-label">File Size</div>
+                    <div id="compressedSize" class="size-value">-- KB</div>
+                    <div id="savings" class="savings"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-section">
+            <button id="compressBtn" class="action-btn">Compress Image</button>
+            <button id="downloadBtn" class="action-btn download-btn" disabled>Download Compressed</button>
+        </div>
+        
+        <div class="stats-section">
+            <div class="stat-card">
+                <div id="reductionValue" class="stat-value">--%</div>
+                <div class="stat-label">Size Reduction</div>
+            </div>
+            <div class="stat-card">
+                <div id="savedValue" class="stat-value">-- KB</div>
+                <div class="stat-label">Space Saved</div>
+            </div>
+            <div class="stat-card">
+                <div id="qualityValue" class="stat-value">--%</div>
+                <div class="stat-label">Quality Maintained</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Image Compression Tool • C++ Backend with Web Interface</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
